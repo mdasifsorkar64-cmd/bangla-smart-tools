@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101b3f">
+<meta name="theme-color" content="#5548e8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest">
 <meta name="description" content="বাংলা ও ইংরেজিতে দরকারি অনলাইন টুলস—বয়স, হিসাব, লেখা, পাসওয়ার্ড ও কনভার্টার।">
 <title>Bangla Smart Tools — দরকারি অনলাইন টুলস</title>
 <style>
@@ -24,7 +24,7 @@ footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;colo
 <header><div class="top"><div class="brand">✦ Bangla Smart Tools</div><div class="actions"><button class="ghost" id="langBtn">EN</button><button class="ghost" id="themeBtn" aria-label="থিম বদলান">☾</button></div></div>
 <section class="hero"><div class="eyebrow" id="eyebrow">SMART TOOLS • সহজ সমাধান</div><h1 id="headline">আপনার প্রতিদিনের দরকারি টুলস, এক জায়গায়</h1><p id="subhead">বয়স হিসাব, দৈনন্দিন গণনা, লেখা সাজানো ও আরও অনেক কিছু—সহজে, দ্রুত এবং বিনামূল্যে।</p><div class="search"><input id="search" placeholder="কোন টুল খুঁজছেন? যেমন: বয়স, EMI..." aria-label="টুল খুঁজুন"><button id="searchBtn">খুঁজুন</button></div></section></header>
 <main><div class="intro"><div><h2 id="sectionTitle">সব টুলস</h2><p id="countText">আপনার কাজ সহজ করার জন্য তৈরি</p></div></div><nav class="chips" id="chips"></nav><section class="grid" id="grid"></section></main>
-<footer>© <span id="year"></span> Bangla Smart Tools · আপনার তথ্য আপনার ডিভাইসেই প্রক্রিয়া করা হয়।</footer>
+<footer>© <span id="year"></span> Bangla Smart Tools · আপনার তথ্য আপনার ডিভাইসেই প্রক্রিয়া করা হয়।<br><a href="/about.html" style="color:inherit">আমাদের সম্পর্কে</a> · <a href="/privacy.html" style="color:inherit">গোপনীয়তা নীতি</a> · <a href="https://github.com/mdasifsorkar64-cmd/bangla-smart-tools" style="color:inherit">GitHub</a></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="toolTitle"><div class="panel"><div class="panelhead"><h3 id="toolTitle"></h3><button class="close" id="close" aria-label="বন্ধ করুন">✕</button></div><div class="fields" id="fields"></div><p class="hint" id="hint">এই টুলটি আপনার ব্রাউজারেই কাজ করে।</p></div></div>
 <script>
 const $=s=>document.querySelector(s);let lang='bn',active='সব',current=null;
