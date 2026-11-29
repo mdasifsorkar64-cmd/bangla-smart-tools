@@ -1,29 +1,43 @@
 # Bangla Smart Tools
 
-A responsive Bengali and English toolbox. The current calculators, text utilities and converters are designed to run locally in the visitor's browser.
+A responsive Bengali and English toolbox with 54 browser-based calculators, date helpers, text utilities and converters.
 
-## Included tools (49)
+## Tool categories
 
-- Calculators: age, percentage, discount, loan EMI, BMI, simple and compound interest, average, sum, ratio, profit/loss, tax, bill split/tip, fuel cost, BMR estimate, EMI comparison, percentage change, VAT extraction and electricity cost estimate.
-- Date tools: date difference, add/subtract days, leap-year check, weekday finder and countdown.
-- Text tools: word and character counter, case converter, JSON formatter, URL and Base64 encode/decode, duplicate-line remover, line sorter, reverse text, URL slug, find/replace, character frequency and Morse code.
-- Utilities and converters: password generator and basic strength check, UUID, random number, length, temperature, weight, area, speed, data-size, time, number-base and Roman numeral converters.
+- **Calculators:** age, percentage, discount, loan EMI, BMI, simple and compound interest, average, sum, ratio, profit/loss, tax, bill split/tip, fuel cost, BMR estimate, EMI comparison, percentage change, VAT extraction and electricity cost estimate.
+- **Date tools:** date difference, add/subtract days, leap-year check, weekday finder and countdown.
+- **Text tools:** word and character counter, case converter, JSON formatter, URL and Base64 encode/decode, duplicate-line remover, line sorter, reverse text, URL slug, find/replace, character frequency, Morse code, text cleaner.
+- **Utilities and converters:** password generator and basic strength check, UUID, random number, length, temperature, weight, area, speed, data-size, time, number-base, Roman numeral, URL encode/decode, HTML entity encode/decode, CSV to JSON and random name picker.
 
 ## Features
 
 - Bengali and English interface
 - Light and dark themes
 - Search and category filters
-- Mobile-friendly responsive layout
+- Responsive mobile-first layout
 - About, privacy and 404 pages
-- Web app manifest, favicon, robots.txt and security headers
+- Web app manifest, favicon and security headers
 
-## Deploy
+## Local development
 
-Static website. Connect this repository to Cloudflare Pages, set the production branch to `main`, leave the build command empty, and set the build output directory to `/`.
+This is a static site. Open index.html in a browser or serve the repository root with any static HTTP server.
+
+## Deployment to Cloudflare Pages
+
+1. Create a new Cloudflare Pages project connected to this repository.
+2. Production branch: main.
+3. Build command: leave empty.
+4. Build output directory: /.
+5. Deploy and test the generated pages.dev URL before announcing the site publicly.
+
+Do not connect this repository to or replace any unrelated production project.
 
 ## Privacy
 
-The included tools are designed for local browser-side processing. Avoid entering sensitive information into websites unless you understand how it is handled.
+Most included tools calculate in the browser. Do not enter confidential information into any online tool unless you understand its processing and storage behavior. Third-party libraries, if added in future, must be disclosed.
+
+## Quality checks
+
+GitHub Actions runs scripts/check-tools.mjs on pushes and pull requests to verify the tool catalogue, required site files and inline JavaScript syntax.
 
 Repository: https://github.com/mdasifsorkar64-cmd/bangla-smart-tools
