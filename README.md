@@ -1,13 +1,13 @@
 # Bangla Smart Tools
 
-A responsive Bengali and English toolbox with 54 browser-based calculators, date helpers, text utilities and converters.
+A responsive Bengali and English toolbox with 59 browser-based calculators, date helpers, text utilities, converters and file tools.
 
 ## Tool categories
 
 - **Calculators:** age, percentage, discount, loan EMI, BMI, simple and compound interest, average, sum, ratio, profit/loss, tax, bill split/tip, fuel cost, BMR estimate, EMI comparison, percentage change, VAT extraction and electricity cost estimate.
 - **Date tools:** date difference, add/subtract days, leap-year check, weekday finder and countdown.
 - **Text tools:** word and character counter, case converter, JSON formatter, URL and Base64 encode/decode, duplicate-line remover, line sorter, reverse text, URL slug, find/replace, character frequency, Morse code, text cleaner.
-- **Utilities and converters:** password generator and basic strength check, UUID, random number, length, temperature, weight, area, speed, data-size, time, number-base, Roman numeral, URL encode/decode, HTML entity encode/decode, CSV to JSON and random name picker.
+- **Utilities and converters:** password generator and basic strength check, UUID, random number, length, temperature, weight, area, speed, data-size, time, number-base, Roman numeral, URL encode/decode, HTML entity encode/decode, CSV to JSON, random name picker, QR code generator, image compressor/resizer and PDF merge/page extraction.
 
 ## Features
 
@@ -17,6 +17,7 @@ A responsive Bengali and English toolbox with 54 browser-based calculators, date
 - Responsive mobile-first layout
 - About, privacy and 404 pages
 - Web app manifest, favicon and security headers
+- Image processing runs in the browser; QR generation and PDF processing load third-party libraries on demand from CDNs. These file tools need an internet connection to load their libraries. Files are processed locally in the browser and are not uploaded to this site.
 
 ## Local development
 
