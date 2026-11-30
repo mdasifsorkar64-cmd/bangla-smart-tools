@@ -1,19 +1,22 @@
 # Bangla Smart Tools
 
-A responsive Bengali and English toolbox with 82 browser-based calculators, date helpers, text utilities, converters and file tools.
+A responsive Bengali and English toolbox with 100 browser-based calculators, date helpers, text utilities, converters and file tools.
 
 ## Tool categories
 
 - **Calculators:** age, percentage, discount, loan EMI, BMI, simple and compound interest, average, sum, ratio, profit/loss, tax, bill split/tip, fuel cost, BMR estimate, EMI comparison, percentage change, VAT extraction and electricity cost estimate.
 - **Date tools:** date difference, add/subtract days, leap-year check, weekday finder and countdown.
 - **Text tools:** word and character counter, case converter, JSON formatter, URL and Base64 encode/decode, duplicate-line remover, line sorter, reverse text, URL slug, find/replace, character frequency, Morse code, text cleaner.
+- **Bangladesh, career, education and business:** taka amount in Bengali words, Bengali-English digit conversion, zakat estimate, CV text builder, cover letter draft, study timetable, sales receipt, daily shop ledger.
+- **Website tools:** URL structure inspection, SEO meta tag generator and robots.txt generator.
+- **Social text tools:** hashtag generator and social bio character checker.
 - **Utilities and converters:** password generator and basic strength check, UUID, random number, length, temperature, weight, area, speed, data-size, time, number-base, Roman numeral, URL encode/decode, HTML entity encode/decode, CSV to JSON, random name picker, QR code generator, image compressor/resizer and PDF merge/page extraction.
 
 ## Search visibility
 
-- All 72 tools have dedicated readable URLs under `/tools/<tool-id>/`.
+- All 100 tools have dedicated readable URLs under `/tools/<tool-id>/`.
 - Tool-specific titles, descriptions and canonical URLs are set when each route loads.
-- `sitemap.xml` lists the homepage, information pages and all 82 tool URLs.
+- `sitemap.xml` lists the homepage, information pages and all 100 tool URLs.
 - Search indexing and ranking are controlled by search engines and are not guaranteed.
 
 - New additions: overtime pay, commission, profit margin/markup, daily/hourly salary, text comparison, email and phone extraction, duplicate-word removal, character-limit checking and HEX-to-RGB conversion.
