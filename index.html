@@ -135,7 +135,7 @@ async function loadManagedCatalog(){
    let fields=[],run;
    if(x.operation==='text_length'||x.operation==='word_count'||x.operation==='uppercase'||x.operation==='lowercase'){
     fields=[['text','textarea','আপনার লেখা','Your text']];
-    run=v=>{const t=v.text||'';if(x.operation==='text_length')return 'অক্ষর: '+t.length;if(x.operation==='word_count')return 'শব্দ: '+(t.trim()?t.trim().split(/\\s+/u).length:0);if(x.operation==='uppercase')return t.toUpperCase();return t.toLowerCase()};
+    run=v=>{const t=v.text||'';if(x.operation==='text_length')return 'অক্ষর: '+t.length;if(x.operation==='word_count')return 'শব্দ: '+(t.trim()?t.trim().split(/\s+/u).length:0);if(x.operation==='uppercase')return t.toUpperCase();return t.toLowerCase()};
    }else if(x.operation==='sum'){
     fields=[['a','number','প্রথম সংখ্যা','First number'],['b','number','দ্বিতীয় সংখ্যা','Second number']];
     run=v=>fmt(+v.a + +v.b);
