@@ -1,6 +1,6 @@
 import { getAdminIdentity, json } from "../../_lib/access.js";
 
-const validDate = value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value || "") && !Number.isNaN(Date.parse(value + "T00:00:00Z"));
+const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value || "") && !Number.isNaN(Date.parse(value + "T00:00:00Z")) && new Date(value + "T00:00:00Z").toISOString().slice(0, 10) === value;
 
 export async function onRequestGet({ request, env }) {
   const admin = await getAdminIdentity(request, env);
