@@ -9,8 +9,8 @@ function decodePart(value) {
 export async function getAdminIdentity(request, env) {
   const token = request.headers.get("Cf-Access-Jwt-Assertion");
   const team = String(env.CF_ACCESS_TEAM_DOMAIN || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const audience = String(env.CF_ACCESS_AUD || "");
-  if (!token || !team || !audience) return null;
+  const audiences = String(env.CF_ACCESS_AUD || "").split(",").map(x => x.trim()).filter(Boolean);
+  if (!token || !team || !audiences.length) return null;
 
   try {
     const parts = token.split(".");
@@ -22,7 +22,7 @@ export async function getAdminIdentity(request, env) {
     const issuer = "https://" + team;
     const aud = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
     const now = Math.floor(Date.now() / 1000);
-    if (claims.iss !== issuer || !aud.includes(audience) || !claims.exp || claims.exp <= now) return null;
+    if (claims.iss !== issuer || !aud.some(value => audiences.includes(value)) || !claims.exp || claims.exp <= now) return null;
     if (claims.nbf && claims.nbf > now) return null;
     if (String(claims.email || "").toLowerCase() !== ADMIN_EMAIL) return null;
 
