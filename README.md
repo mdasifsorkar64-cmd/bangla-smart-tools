@@ -1,6 +1,6 @@
 # Bangla Smart Tools
 
-A responsive Bengali and English toolbox with 110 browser-based calculators, date helpers, text utilities, converters and file tools.
+A responsive Bengali and English toolbox with 130 browser-based calculators, date helpers, text utilities, converters and file tools.
 
 ## Tool categories
 
@@ -17,10 +17,17 @@ A responsive Bengali and English toolbox with 110 browser-based calculators, dat
 
 - All 110 tools have dedicated readable URLs under `/tools/<tool-id>/`.
 - Tool-specific titles, descriptions and canonical URLs are set when each route loads.
-- `sitemap.xml` lists the homepage, information pages and all 110 tool URLs.
+- `sitemap.xml` lists the homepage, information pages and all 130 tool URLs.
 - Search indexing and ranking are controlled by search engines and are not guaranteed.
 
 - New additions: overtime pay, commission, profit margin/markup, daily/hourly salary, text comparison, email and phone extraction, duplicate-word removal, character-limit checking and HEX-to-RGB conversion.
+
+## Additional non-calculator tools
+
+- WhatsApp links, email drafts and signatures, leave and complaint letters, meeting agendas and minutes.
+- Checklists, bullet lists, shuffled lists, random team splitting, username ideas, random color palettes and CSS gradients.
+- Product descriptions, YouTube descriptions, social bios, CV objectives, event invitations and announcements.
+- These additions use built-in browser JavaScript only; no new server, API, or external library is required.
 
 ## Features
 
