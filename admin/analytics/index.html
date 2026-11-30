@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#5548e8">
+<title>Analytics রিপোর্ট — Bangla Smart Tools</title>
+<style>
+:root{color-scheme:light;--bg:#f4f7ff;--card:#fff;--ink:#17213b;--muted:#68738e;--line:#e5eaf5;--brand:#5548e8;--green:#079b78;--shadow:0 10px 28px #1a2b5510}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(120deg,#171e50,#5548e8 70%,#11a99c);color:#fff;padding:22px max(18px,calc((100% - 1050px)/2))}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:850;font-size:19px}.sub{opacity:.85;font-size:13px;margin-top:5px}
+main{max-width:1050px;margin:auto;padding:22px 16px 50px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.toolbar h1{font-size:22px;margin:0}.muted{color:var(--muted);font-size:13px}
+button{border:0;border-radius:11px;background:var(--brand);color:white;padding:10px 15px;font-weight:750;font:inherit;cursor:pointer}button:disabled{opacity:.6;cursor:wait}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);min-width:0}.metric .label{font-size:13px;color:var(--muted)}.metric strong{display:block;font-size:28px;margin-top:6px;overflow-wrap:anywhere}.metric small{color:var(--muted)}
+.sections{display:grid;grid-template-columns:1.2fr 1fr;gap:13px;margin-top:14px}.card h2{font-size:16px;margin:0 0 14px}.rows{display:grid;gap:12px}.item{display:grid;grid-template-columns:minmax(75px,1fr) 2fr auto;align-items:center;gap:10px;font-size:13px}.item .name{overflow-wrap:anywhere}.bar{height:9px;border-radius:20px;background:#eceeff;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#5548e8,#16b8a6);border-radius:20px}.num{font-variant-numeric:tabular-nums;font-weight:750}.empty{color:var(--muted);font-size:13px;padding:8px 0}.status{padding:11px 13px;border-radius:12px;background:#fff4dd;color:#775000;margin:0 0 15px;font-size:13px}.status.error{background:#ffeded;color:#9c2424}.status.ok{background:#e7f8f1;color:#08704f}
+.login{max-width:420px;margin:55px auto}.login h1{font-size:21px;margin-top:0}.login input{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;font:inherit;margin:8px 0 12px}.login button{width:100%}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sections{grid-template-columns:1fr}.metric strong{font-size:24px}.item{grid-template-columns:minmax(70px,1fr) 1.3fr auto;gap:7px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr 1fr;gap:8px}.card{padding:13px}.metric strong{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><div class="brand">✦ Bangla Smart Tools</div><div class="sub">নিরাপদ অ্যাডমিন রিপোর্ট</div></div><a href="/" style="color:white">← ওয়েবসাইটে ফিরুন</a></div></header>
+<main>
+<section id="loginBox" class="card login" hidden>
+<h1>অ্যাডমিন লগইন</h1><p class="muted">Analytics রিপোর্ট দেখতে আপনার Admin Access Key দিন।</p>
+<form id="loginForm"><input id="password" type="password" autocomplete="current-password" placeholder="Admin Access Key" required maxlength="256"><button id="loginButton" type="submit">লগইন করুন</button></form>
+</section>
+<section id="report" hidden>
+<div class="toolbar"><div><h1>ওয়েবসাইট Analytics</h1><div class="muted">সব সময়ের মোট হিসাব · Admin-এর ভিজিট বাদ</div></div><button id="refresh">↻ আপডেট করুন</button></div>
+<div id="message" class="status" hidden></div>
+<div class="grid">
+<div class="card metric"><div class="label">মোট ভিজিটর</div><strong id="visitors">—</strong><small>আলাদা Visitor ID</small></div>
+<div class="card metric"><div class="label">Page View</div><strong id="views">—</strong><small>সাইট খোলা</small></div>
+<div class="card metric"><div class="label">টুল খোলা হয়েছে</div><strong id="opens">—</strong><small>Tool Open</small></div>
+<div class="card metric"><div class="label">ডাউনলোড সফল</div><strong id="downloads">—</strong><small>Tool Download</small></div>
+<div class="card metric"><div class="label">ডাউনলোড ব্যর্থ</div><strong id="failures">—</strong><small>Download Failed</small></div>
+<div class="card metric"><div class="label">মোট ইভেন্ট</div><strong id="events">—</strong><small>সব ধরনের কার্যক্রম</small></div>
+</div>
+<div class="sections">
+<div class="card"><h2>সবচেয়ে বেশি খোলা ১০টি টুল</h2><div id="topTools" class="rows"></div></div>
+<div class="card"><h2>ডিভাইসভিত্তিক ব্যবহার</h2><div id="devices" class="rows"></div></div>
+<div class="card"><h2>দেশভিত্তিক ব্যবহার</h2><div id="countries" class="rows"></div></div>
+<div class="card"><h2>গোপনীয়তা ও তথ্য</h2><p class="muted">এই রিপোর্টে ব্যক্তিগত Visitor ID, IP ঠিকানা বা পাসওয়ার্ড দেখানো হয় না। Admin-এর কার্যক্রম Analytics-এ গণনা করা হয় না। তথ্য ডাটাবেসে জমা হওয়া ইভেন্টের মোট হিসাব।</p><p class="muted">শেষ আপডেট: <strong id="updated">—</strong></p><button id="logout" type="button">Admin থেকে লগআউট</button></div>
+</div>
+</section>
+<div id="fatal" class="status error" hidden></div>
+</main><footer>© Bangla Smart Tools · Admin only</footer>
+<script>
+const $=s=>document.querySelector(s);
+const number=n=>Number(n||0).toLocaleString('en-US');
+function message(text,type=''){const el=$('#message');el.textContent=text;el.className='status '+type;el.hidden=false}
+function rows(target,items,labelKey){
+ const box=$(target);box.replaceChildren();
+ if(!items||!items.length){box.innerHTML='<div class="empty">এখনো কোনো তথ্য নেই</div>';return}
+ const max=Math.max(1,...items.map(x=>Number(x.total)||0));
+ items.forEach(x=>{
+  const row=document.createElement('div');row.className='item';
+  const name=document.createElement('div');name.className='name';name.textContent=String(x[labelKey]||'অজানা');
+  const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('i');fill.style.width=Math.max(2,(Number(x.total)||0)/max*100)+'%';bar.append(fill);
+  const n=document.createElement('div');n.className='num';n.textContent=number(x.total);
+  row.append(name,bar,n);box.append(row);
+ });
+}
+async function loadReport(){
+ $('#refresh').disabled=true;
+ try{
+  const r=await fetch('/api/admin/analytics',{credentials:'same-origin',cache:'no-store'});
+  const d=await r.json();
+  if(r.status===401){$('#report').hidden=true;$('#loginBox').hidden=false;return}
+  if(!r.ok||!d.ok)throw Error(d.error||'রিপোর্ট লোড হয়নি');
+  const s=d.summary||{};
+  $('#visitors').textContent=number(s.unique_visitors);$('#views').textContent=number(s.page_views);$('#opens').textContent=number(s.tool_opens);$('#downloads').textContent=number(s.downloads);$('#failures').textContent=number(s.download_failures);$('#events').textContent=number(s.total_events);
+  rows('#topTools',d.top_tools,'tool_id');rows('#devices',d.devices,'device');rows('#countries',d.countries,'country');
+  $('#updated').textContent=new Date().toLocaleString('bn-BD');$('#loginBox').hidden=true;$('#report').hidden=false;$('#message').hidden=true;
+ }catch(e){message(e.message||'রিপোর্ট লোড করা যায়নি','error');}
+ finally{$('#refresh').disabled=false}
+}
+async function checkSession(){
+ try{const r=await fetch('/api/admin/session',{credentials:'same-origin',cache:'no-store'});const d=await r.json();if(d.admin){$('#loginBox').hidden=true;$('#report').hidden=false;await loadReport()}else $('#loginBox').hidden=false}
+ catch(e){$('#loginBox').hidden=false;message('সার্ভারের সঙ্গে সংযোগ করা যায়নি।','error')}
+}
+$('#loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();const b=$('#loginButton');b.disabled=true;
+ try{const r=await fetch('/api/admin/session',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({password:$('#password').value})});const d=await r.json();if(!r.ok||!d.admin)throw Error(d.error||'লগইন হয়নি');$('#password').value='';await loadReport()}
+ catch(err){message(err.message||'লগইন করা যায়নি','error')}
+ finally{b.disabled=false}
+});
+$('#refresh').addEventListener('click',loadReport);
+$('#logout').addEventListener('click',async()=>{await fetch('/api/admin/session',{method:'DELETE',credentials:'same-origin'});$('#report').hidden=true;$('#loginBox').hidden=false;message('আপনি লগআউট করেছেন।','ok')});
+checkSession();
+</script>
+</body></html>
