@@ -9,3 +9,6 @@
 
 /*.svg
   Cache-Control: public, max-age=86400
+
+/tools/:tool/
+  Link: </tools/:tool/>; rel="canonical"
