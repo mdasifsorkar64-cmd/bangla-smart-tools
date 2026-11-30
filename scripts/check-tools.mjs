@@ -9,7 +9,7 @@ assert.equal(new Set(ids).size, ids.length, 'Tool IDs must be unique');
 for (const file of ['about.html', 'privacy.html', '404.html', 'favicon.svg', 'manifest.webmanifest', 'robots.txt']) {
   assert.ok(existsSync(new URL('../' + file, import.meta.url)), 'Missing required file: ' + file);
 }
-const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(Boolean);
+const scripts = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m => !/type=[\"']application\/ld\+json[\"']/i.test(m[1])).map(m => m[2]).filter(Boolean);
 assert.ok(scripts.length, 'No inline application script found');
 for (const [i, source] of scripts.entries()) {
   try { new Function(source); }
