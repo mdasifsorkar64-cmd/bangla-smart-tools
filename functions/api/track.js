@@ -9,9 +9,11 @@ export async function onRequestPost({ request, env }) {
     const admin = await getAdminIdentity(request, env);
     if (admin) return json({ ok: true, ignored: true });
 
-    const length = Number(request.headers.get("content-length") || 0);
-    if (length > 2048) return json({ ok: false }, 413);
-    const body = await request.json();
+    const contentType = request.headers.get("content-type") || "";
+    if (!contentType.toLowerCase().includes("application/json")) return json({ ok: false }, 415);
+    const raw = await request.text();
+    if (new TextEncoder().encode(raw).byteLength > 2048) return json({ ok: false }, 413);
+    const body = JSON.parse(raw);
     const eventType = String(body.event || "");
     const visitorId = String(body.visitor_id || "");
     const toolId = body.tool_id ? String(body.tool_id).slice(0, 48) : null;

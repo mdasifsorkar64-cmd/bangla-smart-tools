@@ -15,7 +15,7 @@ A responsive Bengali and English toolbox with 130 browser-based calculators, dat
 
 ## Search visibility
 
-- All 110 tools have dedicated readable URLs under `/tools/<tool-id>/`.
+- All 130 tools have dedicated readable URLs under `/tools/<tool-id>/`.
 - Tool-specific titles, descriptions and canonical URLs are set when each route loads.
 - `sitemap.xml` lists the homepage, information pages and all 130 tool URLs.
 - Search indexing and ranking are controlled by search engines and are not guaranteed.
@@ -37,7 +37,7 @@ A responsive Bengali and English toolbox with 130 browser-based calculators, dat
 - Responsive mobile-first layout
 - About, privacy and 404 pages
 - Web app manifest, favicon and security headers
-- Image processing runs in the browser; QR generation and PDF processing load third-party libraries on demand from CDNs. These file tools need an internet connection to load their libraries. Files are processed locally in the browser and are not uploaded to this site.
+- Image processing runs in the browser; QR generation uses a locally hosted library. PDF processing loads its required library on demand from a CDN and needs an internet connection. Image processing runs locally in the browser. Files are processed locally in the browser and are not uploaded to this site.
 
 ## Local development
 
@@ -55,7 +55,7 @@ Do not connect this repository to or replace any unrelated production project.
 
 ## Privacy
 
-Most included tools calculate in the browser. Do not enter confidential information into any online tool unless you understand its processing and storage behavior. Third-party libraries, if added in future, must be disclosed.
+Most tools process inputs locally in the browser. The Analytics endpoint stores event type, random visitor ID, tool ID where applicable, approximate device type, country code and event timestamp; it does not intentionally store IP addresses or user-entered tool content. PDF processing may load a third-party library from a CDN. See [Privacy Policy](https://bangla-smart-tools.pages.dev/privacy.html) for details.
 
 ## Quality checks
 
