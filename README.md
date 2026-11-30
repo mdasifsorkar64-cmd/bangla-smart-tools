@@ -1,6 +1,6 @@
 # Bangla Smart Tools
 
-A responsive Bengali and English toolbox with 59 browser-based calculators, date helpers, text utilities, converters and file tools.
+A responsive Bengali and English toolbox with 72 browser-based calculators, date helpers, text utilities, converters and file tools.
 
 ## Tool categories
 
@@ -8,6 +8,13 @@ A responsive Bengali and English toolbox with 59 browser-based calculators, date
 - **Date tools:** date difference, add/subtract days, leap-year check, weekday finder and countdown.
 - **Text tools:** word and character counter, case converter, JSON formatter, URL and Base64 encode/decode, duplicate-line remover, line sorter, reverse text, URL slug, find/replace, character frequency, Morse code, text cleaner.
 - **Utilities and converters:** password generator and basic strength check, UUID, random number, length, temperature, weight, area, speed, data-size, time, number-base, Roman numeral, URL encode/decode, HTML entity encode/decode, CSV to JSON, random name picker, QR code generator, image compressor/resizer and PDF merge/page extraction.
+
+## Search visibility
+
+- All 72 tools have dedicated readable URLs under `/tools/<tool-id>/`.
+- Tool-specific titles, descriptions and canonical URLs are set when each route loads.
+- `sitemap.xml` lists the homepage, information pages and all 72 tool URLs.
+- Search indexing and ranking are controlled by search engines and are not guaranteed.
 
 ## Features
 
