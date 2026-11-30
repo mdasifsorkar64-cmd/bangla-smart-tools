@@ -1,9 +1,10 @@
 # Bangla Smart Tools
 
-A responsive Bengali and English toolbox with 100 browser-based calculators, date helpers, text utilities, converters and file tools.
+A responsive Bengali and English toolbox with 110 browser-based calculators, date helpers, text utilities, converters and file tools.
 
 ## Tool categories
 
+- **Additional simple tools:** compound interest, business break-even, savings goal, exam marks, volume conversion, reading time, line numbering, blank-line cleanup, word frequency and invoice total calculation.
 - **Calculators:** age, percentage, discount, loan EMI, BMI, simple and compound interest, average, sum, ratio, profit/loss, tax, bill split/tip, fuel cost, BMR estimate, EMI comparison, percentage change, VAT extraction and electricity cost estimate.
 - **Date tools:** date difference, add/subtract days, leap-year check, weekday finder and countdown.
 - **Text tools:** word and character counter, case converter, JSON formatter, URL and Base64 encode/decode, duplicate-line remover, line sorter, reverse text, URL slug, find/replace, character frequency, Morse code, text cleaner.
@@ -14,9 +15,9 @@ A responsive Bengali and English toolbox with 100 browser-based calculators, dat
 
 ## Search visibility
 
-- All 100 tools have dedicated readable URLs under `/tools/<tool-id>/`.
+- All 110 tools have dedicated readable URLs under `/tools/<tool-id>/`.
 - Tool-specific titles, descriptions and canonical URLs are set when each route loads.
-- `sitemap.xml` lists the homepage, information pages and all 100 tool URLs.
+- `sitemap.xml` lists the homepage, information pages and all 110 tool URLs.
 - Search indexing and ranking are controlled by search engines and are not guaranteed.
 
 - New additions: overtime pay, commission, profit margin/markup, daily/hourly salary, text comparison, email and phone extraction, duplicate-word removal, character-limit checking and HEX-to-RGB conversion.
