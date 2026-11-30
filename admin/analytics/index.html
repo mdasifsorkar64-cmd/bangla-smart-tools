@@ -15,6 +15,7 @@ main{max-width:1050px;margin:auto;padding:22px 16px 50px}.toolbar{display:flex;a
 button{border:0;border-radius:11px;background:var(--brand);color:white;padding:10px 15px;font-weight:750;font:inherit;cursor:pointer}button:disabled{opacity:.6;cursor:wait}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);min-width:0}.metric .label{font-size:13px;color:var(--muted)}.metric strong{display:block;font-size:28px;margin-top:6px;overflow-wrap:anywhere}.metric small{color:var(--muted)}
 .sections{display:grid;grid-template-columns:1.2fr 1fr;gap:13px;margin-top:14px}.card h2{font-size:16px;margin:0 0 14px}.rows{display:grid;gap:12px}.item{display:grid;grid-template-columns:minmax(75px,1fr) 2fr auto;align-items:center;gap:10px;font-size:13px}.item .name{overflow-wrap:anywhere}.bar{height:9px;border-radius:20px;background:#eceeff;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#5548e8,#16b8a6);border-radius:20px}.num{font-variant-numeric:tabular-nums;font-weight:750}.empty{color:var(--muted);font-size:13px;padding:8px 0}.status{padding:11px 13px;border-radius:12px;background:#fff4dd;color:#775000;margin:0 0 15px;font-size:13px}.status.error{background:#ffeded;color:#9c2424}.status.ok{background:#e7f8f1;color:#08704f}
+.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 16px}.filters select,.filters input{padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}.filters button{padding:9px 13px}
 .login{max-width:420px;margin:55px auto}.login h1{font-size:21px;margin-top:0}.login input{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;font:inherit;margin:8px 0 12px}.login button{width:100%}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sections{grid-template-columns:1fr}.metric strong{font-size:24px}.item{grid-template-columns:minmax(70px,1fr) 1.3fr auto;gap:7px}}
@@ -31,6 +32,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <section id="report" hidden>
 <div class="toolbar"><div><h1>ওয়েবসাইট Analytics</h1><div class="muted">সব সময়ের মোট হিসাব · Admin-এর ভিজিট বাদ</div></div><button id="refresh">↻ আপডেট করুন</button></div>
 <div id="message" class="status" hidden></div>
+<div class="filters"><label class="muted" for="period">রিপোর্টের সময়:</label><select id="period"><option value="all">সব সময়</option><option value="today">আজ</option><option value="7">গত ৭ দিন</option><option value="30">গত ৩০ দিন</option><option value="custom">নিজের তারিখ</option></select><input id="startDate" type="date" aria-label="শুরুর তারিখ" hidden><input id="endDate" type="date" aria-label="শেষের তারিখ" hidden><button id="applyDates" type="button" hidden>দেখুন</button></div>
 <div class="grid">
 <div class="card metric"><div class="label">মোট ভিজিটর</div><strong id="visitors">—</strong><small>আলাদা Visitor ID</small></div>
 <div class="card metric"><div class="label">Page View</div><strong id="views">—</strong><small>সাইট খোলা</small></div>
@@ -43,6 +45,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="card"><h2>সবচেয়ে বেশি খোলা ১০টি টুল</h2><div id="topTools" class="rows"></div></div>
 <div class="card"><h2>ডিভাইসভিত্তিক ব্যবহার</h2><div id="devices" class="rows"></div></div>
 <div class="card"><h2>দেশভিত্তিক ব্যবহার</h2><div id="countries" class="rows"></div></div>
+<div class="card"><h2>দিনভিত্তিক মোট ইভেন্ট (সর্বশেষ ৩০ দিন)</h2><div id="daily" class="rows"></div></div>
 <div class="card"><h2>গোপনীয়তা ও তথ্য</h2><p class="muted">এই রিপোর্টে ব্যক্তিগত Visitor ID, IP ঠিকানা বা পাসওয়ার্ড দেখানো হয় না। Admin-এর কার্যক্রম Analytics-এ গণনা করা হয় না। তথ্য ডাটাবেসে জমা হওয়া ইভেন্টের মোট হিসাব।</p><p class="muted">শেষ আপডেট: <strong id="updated">—</strong></p><button id="logout" type="button">Admin থেকে লগআউট</button></div>
 </div>
 </section>
@@ -64,16 +67,26 @@ function rows(target,items,labelKey){
   row.append(name,bar,n);box.append(row);
  });
 }
+function localDate(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day}
+function selectedRange(){
+ const p=$('#period').value;if(p==='all')return '';
+ const today=new Date();let start,end=localDate(today);
+ if(p==='today')start=end;
+ else if(p==='7'||p==='30'){const d=new Date(today);d.setDate(d.getDate()-(Number(p)-1));start=localDate(d)}
+ else {start=$('#startDate').value;end=$('#endDate').value;if(!start||!end||start>end)throw Error('শুরুর ও শেষের তারিখ সঠিকভাবে নির্বাচন করুন।')}
+ return '?start='+encodeURIComponent(start)+'&end='+encodeURIComponent(end);
+}
 async function loadReport(){
  $('#refresh').disabled=true;
  try{
-  const r=await fetch('/api/admin/analytics',{credentials:'same-origin',cache:'no-store'});
+  const range=selectedRange();
+  const r=await fetch('/api/admin/analytics'+range,{credentials:'same-origin',cache:'no-store'});
   const d=await r.json();
   if(r.status===401){$('#report').hidden=true;$('#loginBox').hidden=false;return}
   if(!r.ok||!d.ok)throw Error(d.error||'রিপোর্ট লোড হয়নি');
   const s=d.summary||{};
   $('#visitors').textContent=number(s.unique_visitors);$('#views').textContent=number(s.page_views);$('#opens').textContent=number(s.tool_opens);$('#downloads').textContent=number(s.downloads);$('#failures').textContent=number(s.download_failures);$('#events').textContent=number(s.total_events);
-  rows('#topTools',d.top_tools,'tool_id');rows('#devices',d.devices,'device');rows('#countries',d.countries,'country');
+  rows('#topTools',d.top_tools,'tool_id');rows('#devices',d.devices,'device');rows('#countries',d.countries,'country');rows('#daily',(d.daily||[]).map(x=>({device:x.day,total:x.total})),'device');
   $('#updated').textContent=new Date().toLocaleString('bn-BD');$('#loginBox').hidden=true;$('#report').hidden=false;$('#message').hidden=true;
  }catch(e){message(e.message||'রিপোর্ট লোড করা যায়নি','error');}
  finally{$('#refresh').disabled=false}
@@ -89,6 +102,8 @@ $('#loginForm').addEventListener('submit',async e=>{
  finally{b.disabled=false}
 });
 $('#refresh').addEventListener('click',loadReport);
+$('#period').addEventListener('change',()=>{const custom=$('#period').value==='custom';$('#startDate').hidden=!custom;$('#endDate').hidden=!custom;$('#applyDates').hidden=!custom;if(!custom)loadReport()});
+$('#applyDates').addEventListener('click',loadReport);
 $('#logout').addEventListener('click',async()=>{await fetch('/api/admin/session',{method:'DELETE',credentials:'same-origin'});$('#report').hidden=true;$('#loginBox').hidden=false;message('আপনি লগআউট করেছেন।','ok')});
 checkSession();
 </script>
