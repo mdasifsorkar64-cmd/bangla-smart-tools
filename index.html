@@ -162,7 +162,7 @@ function downloadTool(id){
  const t=tools.find(x=>x.id===id);if(!t)return;
  const safeName=t.id.replace(/[^a-z0-9-]/gi,'-');
  const extraStyle='<style>body.standalone{background:var(--bg)!important}body.standalone>header,body.standalone>main,body.standalone>footer{display:none!important}body.standalone>#modal{display:flex!important;position:static!important;inset:auto!important;align-items:flex-start!important;justify-content:center!important;min-height:100vh!important;background:transparent!important;padding:12px!important}body.standalone>#modal .panel{width:min(100%,680px);max-height:none;margin:0 auto}body.standalone>#modal .close{display:none!important}body.standalone .ad-slot{display:none!important}</style>';
- const extraScript='<script>(function(){document.body.classList.add("standalone");document.title="BMI ক্যালকুলেটর — Bangla Smart Tools";openTool('+JSON.stringify(id)+');})();<\\/script>';
+ const extraScript='<script>(function(){document.body.classList.add("standalone");document.title='+JSON.stringify(t.name[0]+' — Bangla Smart Tools')+';openTool('+JSON.stringify(id)+');})();<\\/script>';
  let html='<!doctype html>\n'+document.documentElement.outerHTML;
  html=html.replace('</head>',extraStyle+'</head>').replace('</body>',extraScript+'</body>');
  const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
