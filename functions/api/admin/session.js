@@ -2,7 +2,7 @@ import { getAdminIdentity, verifyAdminPassword, createAdminCookie, clearAdminCoo
 
 export async function onRequestGet({ request, env }) {
   const admin = await getAdminIdentity(request, env);
-  return json({ admin: !!admin, email: admin?.email || null });
+  return json({ admin: !!admin, email: admin?.email || null, passwordConfigured: String(env.ADMIN_ACCESS_KEY || "").length >= 24 });
 }
 export async function onRequestPost({ request, env }) {
   try {
