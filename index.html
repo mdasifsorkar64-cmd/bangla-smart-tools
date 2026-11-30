@@ -122,6 +122,32 @@ const tools=[
 
 
 ];
+async function loadManagedCatalog(){
+ try{
+  const r=await fetch('/api/tools',{cache:'no-store'});if(!r.ok)return;
+  const d=await r.json();if(!Array.isArray(d.tools))return;
+  const base=tools.slice(), byId=new Map(d.tools.map(x=>[x.id,x]));
+  const merged=base.filter(t=>{const x=byId.get(t.id);return !x||(!x.hidden&&!x.deleted)}).map(t=>{
+   const x=byId.get(t.id);if(!x)return t;
+   return {...t,cat:x.cat,icon:x.icon,name:[x.name_bn,x.name_en],desc:[x.desc_bn,x.desc_en]};
+  });
+  for(const x of d.tools.filter(x=>x.is_custom&&!x.hidden&&!x.deleted)){
+   let fields=[],run;
+   if(x.operation==='text_length'||x.operation==='word_count'||x.operation==='uppercase'||x.operation==='lowercase'){
+    fields=[['text','textarea','আপনার লেখা','Your text']];
+    run=v=>{const t=v.text||'';if(x.operation==='text_length')return 'অক্ষর: '+t.length;if(x.operation==='word_count')return 'শব্দ: '+(t.trim()?t.trim().split(/\\s+/u).length:0);if(x.operation==='uppercase')return t.toUpperCase();return t.toLowerCase()};
+   }else if(x.operation==='sum'){
+    fields=[['a','number','প্রথম সংখ্যা','First number'],['b','number','দ্বিতীয় সংখ্যা','Second number']];
+    run=v=>fmt(+v.a + +v.b);
+   }else if(x.operation==='percentage'){
+    fields=[['num','number','সংখ্যা','Number'],['pct','number','শতকরা (%)','Percent']];
+    run=v=>fmt(+v.num * +v.pct / 100);
+   }else continue;
+   merged.push({id:x.id,cat:x.cat,icon:x.icon,name:[x.name_bn,x.name_en],desc:[x.desc_bn,x.desc_en],fields,run});
+  }
+  tools.splice(0,tools.length,...merged);
+ }catch(e){}
+}
 function trackEvent(event,toolId){if(adminMode||location.protocol==='file:')return;try{let visitorId=localStorage.getItem('bst_visitor_id');if(!visitorId){visitorId=crypto.randomUUID();localStorage.setItem('bst_visitor_id',visitorId)}fetch('/api/track',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({event,tool_id:toolId||null,visitor_id:visitorId}),keepalive:true}).catch(()=>{})}catch(e){}}
 async function initializePrivacyAwareAnalytics(){let isAdmin=false;try{const r=await fetch('/api/admin/session',{credentials:'same-origin',cache:'no-store'});if(r.ok){const d=await r.json();isAdmin=!!d.admin}}catch(e){}adminMode=isAdmin;document.body.classList.toggle('admin-view',isAdmin);if(!isAdmin)document.querySelectorAll('.ad-slot').forEach(x=>x.style.display='flex');trackEvent('page_view')}
 function fmt(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:2})}
@@ -143,7 +169,7 @@ function downloadTool(id){
  a.href=url;a.download=safeName+'.html';document.body.appendChild(a);a.click();a.remove();trackEvent('tool_download',id);setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 $('#search').oninput=render;$('#searchBtn').onclick=render;$('#close').onclick=()=>$('#modal').classList.remove('show');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')};document.onkeydown=e=>{if(e.key==='Escape')$('#modal').classList.remove('show')};
-$('#themeBtn').onclick=()=>{let d=document.documentElement.getAttribute('data-theme')!=='dark';document.documentElement.setAttribute('data-theme',d?'dark':'light');$('#themeBtn').textContent=d?'☀':'☾'};$('#langBtn').onclick=()=>{lang=lang==='bn'?'en':'bn';$('#langBtn').textContent=lang==='bn'?'EN':'বাংলা';$('#headline').textContent=lang==='bn'?'আপনার প্রতিদিনের দরকারি টুলস, এক জায়গায়':'Useful tools for every day, all in one place';$('#subhead').textContent=lang==='bn'?'বয়স হিসাব, দৈনন্দিন গণনা, লেখা সাজানো ও আরও অনেক কিছু—সহজে, দ্রুত এবং বিনামূল্যে.':'Age, everyday calculations, text tools and more — simple, fast and free.';$('#eyebrow').textContent=lang==='bn'?'SMART TOOLS • সহজ সমাধান':'SMART TOOLS • SIMPLE SOLUTIONS';render()};$('#year').textContent=new Date().getFullYear();render();initializePrivacyAwareAnalytics();
+$('#themeBtn').onclick=()=>{let d=document.documentElement.getAttribute('data-theme')!=='dark';document.documentElement.setAttribute('data-theme',d?'dark':'light');$('#themeBtn').textContent=d?'☀':'☾'};$('#langBtn').onclick=()=>{lang=lang==='bn'?'en':'bn';$('#langBtn').textContent=lang==='bn'?'EN':'বাংলা';$('#headline').textContent=lang==='bn'?'আপনার প্রতিদিনের দরকারি টুলস, এক জায়গায়':'Useful tools for every day, all in one place';$('#subhead').textContent=lang==='bn'?'বয়স হিসাব, দৈনন্দিন গণনা, লেখা সাজানো ও আরও অনেক কিছু—সহজে, দ্রুত এবং বিনামূল্যে.':'Age, everyday calculations, text tools and more — simple, fast and free.';$('#eyebrow').textContent=lang==='bn'?'SMART TOOLS • সহজ সমাধান':'SMART TOOLS • SIMPLE SOLUTIONS';render()};$('#year').textContent=new Date().getFullYear();render();loadManagedCatalog().then(render);initializePrivacyAwareAnalytics();
 const pathMatch=location.pathname.match(/^\/tools\/([^/]+)\/?$/);
 const requestedTool=pathMatch?decodeURIComponent(pathMatch[1]):new URLSearchParams(location.search).get('tool');
 if(requestedTool){const t=tools.find(x=>x.id===requestedTool);if(t){const bn=t.name[0],en=t.name[1],desc=t.desc[0];document.title=bn+' ('+en+') — Bangla Smart Tools';let md=document.querySelector('meta[name="description"]');if(md)md.content=bn+' — '+desc+'। বিনামূল্যের বাংলা অনলাইন টুল।';let can=document.querySelector('link[rel="canonical"]');if(can)can.href='https://bangla-smart-tools.pages.dev/tools/'+t.id+'/';const box=$('#toolLanding');box.hidden=false;$('#landingTitle').textContent=bn+' ('+en+')';$('#landingDesc').textContent=bn+' ব্যবহার করে '+desc+'। এই বিনামূল্যের অনলাইন টুলটি মোবাইল ও কম্পিউটারের ব্রাউজারে ব্যবহার করুন।';$('#landingHow').textContent='কীভাবে ব্যবহার করবেন';$('#landingSteps').textContent='১. প্রয়োজনীয় তথ্য লিখুন বা নির্বাচন করুন। ২. টুলের বোতামে চাপ দিন। ৩. ফলাফল দেখে ইনপুট যাচাই করুন।';$('#landingEnglish').textContent='Use '+en+' to '+t.desc[1].toLowerCase()+'. Free browser-based tool for everyday use.';openTool(t.id);}}
