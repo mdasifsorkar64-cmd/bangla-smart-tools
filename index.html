@@ -214,6 +214,7 @@ function openTool(id){current=tools.find(t=>t.id===id);if(!current)return;trackE
 $('#chips').onclick=e=>{let b=e.target.closest('[data-cat]');if(b){active=b.dataset.cat;render()}};$('#grid').onclick=e=>{let d=e.target.closest('[data-download]');if(d){e.stopPropagation();downloadTool(d.dataset.download);return}let b=e.target.closest('[data-tool]');if(b)openTool(b.dataset.tool)};
 function downloadTool(id){
  const t=tools.find(x=>x.id===id);if(!t)return;
+ try{
  const safeName=t.id.replace(/[^a-z0-9-]/gi,'-');
  const extraStyle='<style>body.standalone{background:var(--bg)!important}body.standalone>header,body.standalone>main,body.standalone>footer{display:none!important}body.standalone>#modal{display:flex!important;position:static!important;inset:auto!important;align-items:flex-start!important;justify-content:center!important;min-height:100vh!important;background:transparent!important;padding:12px!important}body.standalone>#modal .panel{width:min(100%,680px);max-height:none;margin:0 auto}body.standalone>#modal .close{display:none!important}body.standalone .ad-slot{display:none!important}</style>';
  const extraScript='<script>(function(){document.body.classList.add("standalone");document.title='+JSON.stringify(t.name[0]+' — Bangla Smart Tools')+';openTool('+JSON.stringify(id)+');})();<\\/script>';
@@ -221,6 +222,7 @@ function downloadTool(id){
  html=html.replace('</head>',extraStyle+'</head>').replace('</body>',extraScript+'</body>');
  const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=safeName+'.html';document.body.appendChild(a);a.click();a.remove();trackEvent('tool_download',id);setTimeout(()=>URL.revokeObjectURL(url),1500);
+ }catch(error){trackEvent('download_failed',id);console.error('Tool download failed:',error);alert(lang==='bn'?'ডাউনলোড তৈরি করা যায়নি। আবার চেষ্টা করুন।':'Could not create the download. Please try again.');}
 }
 $('#search').oninput=render;$('#searchBtn').onclick=render;$('#close').onclick=()=>$('#modal').classList.remove('show');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')};document.onkeydown=e=>{if(e.key==='Escape')$('#modal').classList.remove('show')};
 $('#themeBtn').onclick=()=>{let d=document.documentElement.getAttribute('data-theme')!=='dark';document.documentElement.setAttribute('data-theme',d?'dark':'light');$('#themeBtn').textContent=d?'☀':'☾'};$('#langBtn').onclick=()=>{lang=lang==='bn'?'en':'bn';$('#langBtn').textContent=lang==='bn'?'EN':'বাংলা';$('#headline').textContent=lang==='bn'?'আপনার প্রতিদিনের দরকারি টুলস, এক জায়গায়':'Useful tools for every day, all in one place';$('#subhead').textContent=lang==='bn'?'বয়স হিসাব, দৈনন্দিন গণনা, লেখা সাজানো ও আরও অনেক কিছু—সহজে, দ্রুত এবং বিনামূল্যে.':'Age, everyday calculations, text tools and more — simple, fast and free.';$('#eyebrow').textContent=lang==='bn'?'SMART TOOLS • সহজ সমাধান':'SMART TOOLS • SIMPLE SOLUTIONS';render()};$('#year').textContent=new Date().getFullYear();render();loadManagedCatalog().then(render);initializePrivacyAwareAnalytics();
